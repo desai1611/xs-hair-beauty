@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import useFetch from '../hooks/useFetch';
 import ServiceCard from '../components/ServiceCard';
@@ -6,6 +6,35 @@ import Loader, { ErrorMessage } from '../components/Loader';
 import PageHeader from '../components/PageHeader';
 import CtaBand from '../components/CtaBand';
 import { waLink } from '../config/salon';
+
+// Long price lists are collapsed to the first few cards so the page stays short; a button
+// reveals the rest. While searching, every match is shown.
+function ServiceGrid({ items, premium = false, noun = 'services', limit = 6, showAll = false }) {
+  const [expanded, setExpanded] = useState(false);
+  const topRef = useRef(null);
+  const everything = expanded || showAll || items.length <= limit + 1;
+  const visible = everything ? items : items.slice(0, limit);
+
+  function toggle() {
+    setExpanded((v) => !v);
+    if (expanded) topRef.current?.scrollIntoView({ block: 'start' });
+  }
+
+  return (
+    <div ref={topRef} className="scroll-mt-24">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-7">
+        {visible.map((s) => <ServiceCard key={s._id} service={s} premium={premium} />)}
+      </div>
+      {!showAll && items.length > limit + 1 && (
+        <div className="text-center mt-6 sm:mt-9">
+          <button type="button" onClick={toggle} className="btn btn-outline max-sm:w-full" aria-expanded={expanded}>
+            {expanded ? 'Show fewer' : `Show all ${items.length} ${noun}`}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function BeautyServices() {
   const { data: services, loading, error } = useFetch('/services?category=beauty');
@@ -44,10 +73,11 @@ export default function BeautyServices() {
           {loading && <Loader label="Loading services..." />}
           {error && <ErrorMessage message={error} />}
           {!loading && !error && (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-7">
-              {filtered.map((s) => <ServiceCard key={s._id} service={s} />)}
-              {filtered.length === 0 && <p className="col-span-full text-center text-text-light">No services match your search.</p>}
-            </div>
+            filtered.length === 0 ? (
+              <p className="text-center text-text-light">No services match your search.</p>
+            ) : (
+              <ServiceGrid items={filtered} noun="beauty services" showAll={search.trim() !== ''} />
+            )
           )}
         </div>
       </section>
@@ -59,10 +89,12 @@ export default function BeautyServices() {
             { icon: '🌿', title: 'Gentle, Skin-Safe Products', desc: 'We use quality wax and skincare products suited to sensitive skin.' },
             { icon: '🕒', title: 'Quick Appointments', desc: 'Most beauty services take 10–30 minutes — easy to fit into your day.' },
           ].map((c) => (
-            <div key={c.title} className="card text-center px-5 py-6 sm:px-6.5 sm:py-8.5">
-              <div className="w-15.5 h-15.5 rounded-full bg-lime text-plum-900 border border-plum-900/15 flex items-center justify-center text-2xl mx-auto mb-4.5">{c.icon}</div>
-              <h3 className="text-lg mb-2">{c.title}</h3>
-              <p className="text-sm text-text-light mb-0">{c.desc}</p>
+            <div key={c.title} className="card text-center px-5 py-4 sm:px-6.5 sm:py-8.5 max-sm:flex max-sm:items-center max-sm:gap-4 max-sm:text-left">
+              <div className="w-15.5 h-15.5 max-sm:w-12 max-sm:h-12 max-sm:shrink-0 rounded-full bg-lime text-plum-900 border border-plum-900/15 flex items-center justify-center text-2xl mx-auto mb-4.5 max-sm:mx-0 max-sm:mb-0">{c.icon}</div>
+              <div>
+                <h3 className="text-lg mb-1 sm:mb-2">{c.title}</h3>
+                <p className="text-sm text-text-light mb-0">{c.desc}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -89,9 +121,7 @@ export default function BeautyServices() {
           {premiumLoading && <Loader label="Loading services..." />}
           {premiumError && <ErrorMessage message={premiumError} />}
           {!premiumLoading && !premiumError && (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-7">
-              {(premiumServices || []).map((s) => <ServiceCard key={s._id} service={s} premium />)}
-            </div>
+            <ServiceGrid items={premiumServices || []} premium noun="treatments" />
           )}
         </div>
       </section>
