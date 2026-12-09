@@ -50,10 +50,21 @@ demosaloon/
 - **Service cards**: duration, "Most popular" badge (Nanoplastia, Keratin Straightening,
   Brazilian Keratin), expandable descriptions, Book → Fresha.
 - **Products**: shown with "Price on enquiry"; bridal and party packages are "on request".
-- **Look and feel**: ivory / rose-gold theme, looping background video, translucent
-  "liquid glass" sticky header.
-- **Chat assistant**: a small chat button answers common questions (hours, location, booking,
-  bridal/party, products). Its answers live in `frontend/src/components/ChatWidget.jsx`; keep them
+- **Look and feel**: ivory / rose-gold theme, looping background video (desktop only),
+  translucent "liquid glass" sticky header.
+- **Mobile-first layout**: most visitors are on phones, so the small-screen design is
+  deliberate (desktop is unchanged):
+  - the header is just logo + menu; a bottom bar (`MobileActionBar.jsx`) keeps Call, WhatsApp,
+    Ask (opens the chat) and Book one tap away
+  - photos, popular treatments and reviews on Home are swipe rows; service and product cards
+    are compact rows with a thumbnail (full photo cards from the `sm` breakpoint up)
+  - form fields use 16px text (stops iPhone zoom-on-focus), filter pills scroll sideways, and
+    hover lifts only apply on devices that can hover
+  - the background video is skipped on phones to save data and battery
+  - When changing layout, check pages at 375px and 320px wide for sideways overflow.
+- **Chat assistant**: answers common questions (hours, location, booking, bridal/party,
+  products). On desktop it is a round button; on phones it opens from the bottom bar's **Ask**
+  button as a sheet. Its answers live in `frontend/src/components/ChatWidget.jsx`; keep them
   in line with the site (booking is via Fresha, bridal/party are on request).
 - **Admin dashboard** (`/admin`): login, overview, enquiry inbox with status (including a
   **Delete all** button that asks you to type `DELETE`), and add/edit/delete for Services,
