@@ -44,13 +44,13 @@ export default function Reviews() {
     <>
       <PageHeader eyebrow="Reviews" title="Loved by our Glenfield clients" subtitle="Real feedback from real clients — see why people keep coming back to XS Hair & Beauty." />
 
-      <section className="py-20 px-6">
+      <section className="py-10 sm:py-20 px-4 sm:px-6">
         <div className="max-w-[1180px] mx-auto">
-          <div className="flex flex-wrap items-center gap-7 bg-white border-[1.5px] border-plum-900/10 rounded-[28px] px-8.5 py-7.5 shadow-soft mb-13">
+          <div className="flex flex-wrap items-center gap-5 sm:gap-7 bg-white border-[1.5px] border-plum-900/10 rounded-[24px] sm:rounded-[28px] px-5 py-5 sm:px-8.5 sm:py-7.5 shadow-soft mb-8 sm:mb-13">
             <div className="font-display text-5xl text-pink-700 leading-none text-center">
               {FRESHA_STATS.rating}<br /><span className="text-gold text-base">★★★★★</span>
             </div>
-            <div className="flex-1 min-w-55">
+            <div className="flex-1 min-w-[220px] basis-full sm:basis-auto">
               {counts.map((c) => (
                 <div key={c.star} className="flex items-center gap-2.5 mb-1.5 text-xs text-text-light">
                   <span>{c.star} star</span>
@@ -73,7 +73,7 @@ export default function Reviews() {
           {loading && <Loader label="Loading reviews..." />}
           {error && <ErrorMessage message={error} />}
           {!loading && !error && (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-7">
               {(reviews || []).map((r) => <TestimonialCard key={r._id} review={r} />)}
             </div>
           )}
@@ -84,12 +84,12 @@ export default function Reviews() {
       </section>
 
       {/* BEFORE / AFTER */}
-      <section className="py-20 bg-pink-100 px-6">
+      <section className="py-10 sm:py-20 bg-pink-100 px-4 sm:px-6">
         <div className="max-w-[1180px] mx-auto">
-          <div className="text-center mb-11"><span className="eyebrow">Transformations</span><h2 className="text-3xl">Before &amp; after</h2><p className="text-text-light mt-2">A few of our favourite results — shown with client permission.</p></div>
-          <div className="grid sm:grid-cols-2 gap-7">
+          <div className="text-center mb-6 sm:mb-11"><span className="eyebrow">Transformations</span><h2 className="text-3xl">Before &amp; after</h2><p className="text-text-light mt-2">A few of our favourite results — shown with client permission.</p></div>
+          <div className="grid sm:grid-cols-2 gap-3.5 sm:gap-7">
             {beforeAfter.map((ba, i) => (
-              <div key={ba.title || i} className="rounded-[28px] overflow-hidden border-[1.5px] border-plum-900/10 bg-white">
+              <div key={ba.title || i} className="rounded-[24px] sm:rounded-[28px] overflow-hidden border-[1.5px] border-plum-900/10 bg-white">
                 <BeforeAfterSlider before={ba.before?.image} after={ba.after?.image} title={ba.title} />
                 <div className="bg-white px-5 py-4">
                   <strong className="block text-sm">{ba.title}</strong>

@@ -1,17 +1,17 @@
 import { Link } from 'react-router-dom';
 import { SALON, waLink, telLink } from '../config/salon';
 
-const linkCls = 'inline-block py-1.5 sm:py-0 hover:text-lime transition-colors';
+const linkCls = 'inline-block py-2 sm:py-0 hover:text-lime transition-colors';
 const iconCls =
-  'w-10 h-10 rounded-full border-2 border-white/25 flex items-center justify-center text-white font-bold hover:bg-lime hover:text-plum-900 hover:border-lime transition-colors';
+  'w-11 h-11 rounded-full border-2 border-white/25 flex items-center justify-center text-white font-bold hover:bg-lime hover:text-plum-900 hover:border-lime transition-colors';
 
 export default function Footer() {
   return (
     <footer className="px-3 sm:px-5 pb-4">
-      <div className="tile max-w-[1240px] mx-auto bg-plum-900 text-white/75 px-7 sm:px-12 pt-14 pb-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
-          <div>
-            <img src="/brand/logo-for-dark-sm.png" alt="XS Hair & Beauty Salon — Your Look, Our Art" className="h-24 w-auto mb-4 -ml-2" loading="lazy" />
+      <div className="tile max-w-[1240px] mx-auto bg-plum-900 text-white/75 px-5 sm:px-12 pt-10 sm:pt-14 pb-5 sm:pb-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-9 sm:gap-10 pb-8 sm:pb-10 border-b border-white/10">
+          <div className="col-span-2 sm:col-span-1">
+            <img src="/brand/logo-for-dark-sm.png" alt="XS Hair & Beauty Salon — Your Look, Our Art" className="h-20 sm:h-24 w-auto mb-3 sm:mb-4 -ml-2" loading="lazy" />
             <p className="text-white/60 text-sm">
               A modern hair &amp; beauty salon in Glenfield, Auckland — haircuts, colour, threading, waxing, facials, and bridal &amp; party packages.
             </p>
@@ -42,7 +42,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="col-span-2 sm:col-span-1">
             <h4 className="text-white text-[16px] mb-4">Contact</h4>
             <ul className="space-y-0.5 sm:space-y-2.5 text-sm">
               <li>{SALON.address}</li>

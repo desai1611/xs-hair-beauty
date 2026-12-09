@@ -41,9 +41,9 @@ export default function HairServices() {
         subtitle="From a quick trim to full transformation colour work, our stylists tailor every service to your hair's health and your lifestyle."
       />
 
-      <section className="py-20 px-6">
+      <section className="py-10 sm:py-20 px-4 sm:px-6">
         <div className="max-w-[1180px] mx-auto">
-          <div className="max-w-md mx-auto mb-11">
+          <div className="max-w-md mx-auto mb-6 sm:mb-11">
             <input
               type="text"
               value={search}
@@ -56,7 +56,7 @@ export default function HairServices() {
           {loading && <Loader label="Loading services..." />}
           {error && <ErrorMessage message={error} />}
           {!loading && !error && (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-7">
               {filteredServices.map((s) => (
                 <ServiceCard key={s._id} service={s} />
               ))}
@@ -69,18 +69,18 @@ export default function HairServices() {
       </section>
 
       {/* GALLERY */}
-      <section className="py-20 bg-pink-100 px-6">
+      <section className="py-10 sm:py-20 bg-pink-100 px-4 sm:px-6">
         <div className="max-w-[1180px] mx-auto">
-          <div className="text-center mb-9">
+          <div className="text-center mb-6 sm:mb-9">
             <span className="eyebrow">Gallery</span>
             <h2 className="text-3xl">Recent hair transformations</h2>
           </div>
-          <div className="flex justify-center gap-2.5 flex-wrap mb-10">
+          <div className="flex sm:justify-center gap-2 sm:gap-2.5 sm:flex-wrap mb-6 sm:mb-10 max-sm:overflow-x-auto max-sm:-mx-4 max-sm:px-4 no-scrollbar">
             {filters.map((f) => (
               <button
                 key={f}
                 onClick={() => setFilter(f)}
-                className={`px-5 py-2.5 rounded-full border-2 text-[13.5px] font-semibold capitalize transition-colors ${
+                className={`shrink-0 px-5 py-2.5 rounded-full border-2 text-[13.5px] font-semibold capitalize transition-colors ${
                   filter === f ? 'bg-plum-900 border-plum-900 text-white' : 'bg-white border-plum-900/15 hover:border-plum-900'
                 }`}
               >
@@ -88,7 +88,7 @@ export default function HairServices() {
               </button>
             ))}
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4.5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4.5">
             {filteredGallery.length === 0 && (
               <p className="col-span-full text-center text-text-light">No gallery images in this category yet.</p>
             )}
@@ -105,18 +105,18 @@ export default function HairServices() {
       </section>
 
       {/* PROMO VIDEO */}
-      <section className="py-16 px-3 sm:px-5">
+      <section className="py-10 sm:py-16 px-3 sm:px-5">
         <div className="max-w-[1240px] mx-auto grid lg:grid-cols-[1.5fr_1fr] gap-3 items-stretch">
           <VideoEmbed url={promoVideo} poster="/images/stock/hair-colour.jpg" label="See our work on Instagram" />
-          <div className="tile bg-plum-900 p-8 sm:p-10 flex flex-col justify-center">
+          <div className="tile bg-plum-900 p-6 sm:p-10 flex flex-col justify-center">
             <span className="eyebrow self-start">Watch</span>
-            <h2 className="text-white text-[32px] sm:text-[42px] leading-[1.05] mb-4">See the care in every cut and colour</h2>
+            <h2 className="text-white text-[28px] sm:text-[42px] leading-[1.05] mb-4">See the care in every cut and colour</h2>
             <ul className="text-white/80 text-[15px] space-y-2 mb-7">
               <li>✦ A quick consultation before we start</li>
               <li>✦ Premium, low-damage products</li>
               <li>✦ Aftercare tips to keep it fresh at home</li>
             </ul>
-            <div className="flex gap-3 flex-wrap">
+            <div className="flex flex-col sm:flex-row gap-3">
               <a href={SALON.booking} target="_blank" rel="noopener noreferrer" className="btn btn-gold">Book a Visit</a>
               <a href={waLink('Hi! I saw your hair services and have a question.')} target="_blank" rel="noopener noreferrer" className="btn btn-light">💬 Ask on WhatsApp</a>
             </div>
@@ -125,9 +125,9 @@ export default function HairServices() {
       </section>
 
       {/* FAQ */}
-      <section className="py-20 bg-pink-100 px-6">
+      <section className="py-10 sm:py-20 bg-pink-100 px-4 sm:px-6">
         <div className="max-w-2xl mx-auto">
-          <div className="text-center mb-9">
+          <div className="text-center mb-6 sm:mb-9">
             <span className="eyebrow">FAQ</span>
             <h2 className="text-3xl">Hair service questions</h2>
           </div>

@@ -10,8 +10,8 @@ import { useEffect, useRef, useState } from 'react';
 // Kind to visitors:
 //  - starts only after the page has loaded, so it never slows the first view
 //  - pauses when the tab is hidden
-//  - shows nothing but the plain background when the visitor prefers reduced motion or has
-//    data-saver on
+//  - shows nothing but the plain background when the visitor prefers reduced motion, has
+//    data-saver on, or is on a phone-sized screen
 const VIDEO_SRC = '/videos/hair-art-background.mp4';
 
 export default function BackgroundVideo() {
@@ -22,7 +22,10 @@ export default function BackgroundVideo() {
   useEffect(() => {
     const reduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const saveData = Boolean(navigator.connection && navigator.connection.saveData);
-    if (reduced || saveData) return undefined;
+    // Phones skip the clip entirely: it sits behind an 80% veil anyway, so it only costs
+    // mobile data and battery.
+    const smallScreen = Boolean(window.matchMedia && window.matchMedia('(max-width: 767px)').matches);
+    if (reduced || saveData || smallScreen) return undefined;
     if (document.readyState === 'complete') {
       setPlay(true);
       return undefined;

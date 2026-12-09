@@ -25,9 +25,9 @@ export default function Products() {
         subtitle="Salon-quality products to keep your results looking fresh at home. Message us on WhatsApp to purchase or check availability."
       />
 
-      <section className="py-20 px-6">
+      <section className="py-10 sm:py-20 px-4 sm:px-6">
         <div className="max-w-[1180px] mx-auto">
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-11">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center mb-6 sm:mb-11">
             <input
               type="text"
               value={search}
@@ -35,12 +35,12 @@ export default function Products() {
               placeholder="Search products..."
               className="w-full sm:w-80 input-pill"
             />
-            <div className="flex gap-2.5 flex-wrap justify-center">
+            <div className="flex gap-2 sm:gap-2.5 sm:flex-wrap sm:justify-center max-sm:overflow-x-auto max-sm:px-4 max-sm:w-[calc(100%+2rem)] no-scrollbar">
               {categories.map((c) => (
                 <button
                   key={c}
                   onClick={() => setCategory(c)}
-                  className={`px-5 py-2.5 rounded-full border-2 text-[13.5px] font-semibold capitalize transition-colors ${
+                  className={`shrink-0 px-5 py-2.5 rounded-full border-2 text-[13.5px] font-semibold capitalize transition-colors ${
                     category === c ? 'bg-plum-900 border-plum-900 text-white' : 'bg-white border-plum-900/15 hover:border-plum-900'
                   }`}
                 >
@@ -53,7 +53,7 @@ export default function Products() {
           {loading && <Loader label="Loading products..." />}
           {error && <ErrorMessage message={error} />}
           {!loading && !error && (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-7">
               {filtered.map((p) => <ProductCard key={p._id} product={p} />)}
               {filtered.length === 0 && <p className="col-span-full text-center text-text-light">No products match your search yet — check back soon.</p>}
             </div>

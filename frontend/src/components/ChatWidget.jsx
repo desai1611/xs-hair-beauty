@@ -101,6 +101,13 @@ export default function ChatWidget() {
     }
   }, [messages, open]);
 
+  // The phone action bar has its own "Ask" button; it opens the chat through this event.
+  useEffect(() => {
+    const openChat = () => setOpen(true);
+    window.addEventListener('xs-open-chat', openChat);
+    return () => window.removeEventListener('xs-open-chat', openChat);
+  }, []);
+
   function ask(text) {
     if (!text.trim()) return;
     const answer = findAnswer(text, knowledgeBase);
@@ -126,21 +133,21 @@ export default function ChatWidget() {
   return (
     <>
       {open && (
-        <div className="fixed bottom-[10rem] right-3 sm:bottom-[9.5rem] sm:right-6 z-[210] w-[min(360px,calc(100vw-2rem))] h-[min(480px,calc(100vh-11rem))] bg-white rounded-[28px] shadow-lg border border-plum-900/15 flex flex-col overflow-hidden">
+        <div className="fixed z-[210] bg-white max-sm:inset-x-3 max-sm:bottom-[5.5rem] max-sm:h-[min(540px,calc(100dvh-8.5rem))] sm:bottom-[9.5rem] sm:right-6 sm:w-[360px] sm:h-[min(480px,calc(100vh-11rem))] rounded-[24px] sm:rounded-[28px] shadow-lg border border-plum-900/15 flex flex-col overflow-hidden">
           <div className="px-5 py-4 text-plum-900 border-b-2 border-plum-900 flex items-center justify-between flex-shrink-0"
             style={{ background: 'var(--color-pink-500)' }}>
             <div>
               <strong className="block text-sm">XS Hair &amp; Beauty Assistant</strong>
               <span className="text-[11px] opacity-85">Usually replies instantly</span>
             </div>
-            <button onClick={() => setOpen(false)} aria-label="Close chat" className="text-plum-900 text-lg leading-none px-1">✕</button>
+            <button onClick={() => setOpen(false)} aria-label="Close chat" className="text-plum-900 text-xl leading-none w-10 h-10 -mr-2 flex items-center justify-center">✕</button>
           </div>
 
           <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-pink-50">
             {messages.map((m, i) => (
               <div key={i} className={`flex ${m.from === 'user' ? 'justify-end' : 'justify-start'}`}>
                 <div
-                  className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl text-[13px] whitespace-pre-line ${
+                  className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl text-[14px] sm:text-[13px] whitespace-pre-line ${
                     m.from === 'user' ? 'bg-plum-900 text-white rounded-br-sm' : 'bg-white text-text border border-pink-100 rounded-bl-sm'
                   }`}
                 >
@@ -156,12 +163,12 @@ export default function ChatWidget() {
             ))}
           </div>
 
-          <div className="px-4 pt-3 pb-2 flex flex-wrap gap-1.5 bg-white border-t border-pink-100">
+          <div className="px-4 pt-3 pb-2 flex gap-1.5 bg-white border-t border-pink-100 max-sm:overflow-x-auto max-sm:flex-nowrap no-scrollbar sm:flex-wrap flex-shrink-0">
             {SUGGESTED_QUESTIONS.map((q) => (
               <button
                 key={q}
                 onClick={() => ask(q)}
-                className="text-[11px] px-2.5 py-1.5 rounded-full border border-pink-200 text-pink-700 hover:bg-pink-50 whitespace-nowrap"
+                className="text-[12px] sm:text-[11px] px-3 py-2 sm:px-2.5 sm:py-1.5 rounded-full border border-pink-200 text-pink-700 hover:bg-pink-50 whitespace-nowrap shrink-0"
               >
                 {q}
               </button>
@@ -174,7 +181,7 @@ export default function ChatWidget() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Type a question..."
-              className="flex-1 input-pill !py-2.5 !px-4 !text-[13px]"
+              className="flex-1 min-w-0 input-pill !py-2.5 !px-4 sm:!text-[13px]"
             />
             <button type="submit" className="btn btn-primary btn-sm !px-4">Send</button>
           </form>
@@ -184,7 +191,7 @@ export default function ChatWidget() {
       <button
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? 'Close chat assistant' : 'Open chat assistant'}
-        className="fixed bottom-[5.75rem] right-4 sm:right-6 w-14 h-14 rounded-full text-plum-900 border border-plum-900/15 flex items-center justify-center text-2xl shadow-mid z-[210] hover:scale-108 transition-transform"
+        className={`fixed bottom-[5.5rem] right-3 sm:bottom-[5.75rem] sm:right-6 w-12 h-12 sm:w-14 sm:h-14 rounded-full text-plum-900 border border-plum-900/15 flex items-center justify-center text-xl sm:text-2xl shadow-mid z-[210] hover:scale-108 transition-transform max-sm:hidden`}
         style={{ background: 'var(--color-pink-500)' }}
       >
         {open ? '✕' : '💁‍♀️'}

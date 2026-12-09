@@ -41,9 +41,10 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2 flex-shrink-0">
-            <a href={SALON.booking} target="_blank" rel="noopener noreferrer" className="btn btn-pink btn-sm">Book Now</a>
+            {/* On phones the bottom bar already has Book, so the header stays clean: logo + menu. */}
+            <a href={SALON.booking} target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex btn btn-pink btn-sm">Book Now</a>
             <button
-              className="lg:hidden w-10 h-10 rounded-full bg-plum-900 flex flex-col items-center justify-center gap-1.5"
+              className="lg:hidden w-11 h-11 rounded-full bg-plum-900 flex flex-col items-center justify-center gap-1.5"
               aria-label="Toggle menu"
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
@@ -55,6 +56,9 @@ export default function Navbar() {
         </div>
 
         {open && (
+          <div className="lg:hidden fixed inset-0 -z-10" onClick={() => setOpen(false)} aria-hidden="true" />
+        )}
+        {open && (
           <nav className="lg:hidden absolute left-0 right-0 top-[calc(100%+8px)] glass-menu rounded-[28px] p-3 flex flex-col" aria-label="Mobile">
             {links.map((l) => (
               <NavLink
@@ -63,7 +67,7 @@ export default function Navbar() {
                 end={l.to === '/'}
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
-                  `text-[16px] font-semibold px-5 py-3 rounded-full ${isActive ? 'bg-plum-900 text-white' : 'text-plum-900 hover:bg-pink-100'}`
+                  `text-[16px] font-semibold px-5 py-3.5 rounded-full ${isActive ? 'bg-plum-900 text-white' : 'text-plum-900 hover:bg-pink-100'}`
                 }
               >
                 {l.label}

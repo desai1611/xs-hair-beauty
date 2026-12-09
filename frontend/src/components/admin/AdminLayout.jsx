@@ -53,7 +53,7 @@ export default function AdminLayout() {
         </div>
       </aside>
       <main className="flex-1 min-w-0">
-        <div className="max-w-6xl mx-auto px-6 sm:px-10 py-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-10 py-6 sm:py-10">
           <Outlet />
         </div>
       </main>
